@@ -1,0 +1,5 @@
+2026-12-27T08:00:01Z INFO  platform-api started on :8080 cluster=kind-openhack-lab
+2026-12-27T08:01:12Z INFO  reconciled tenant=team-alpha namespace=team-alpha deployments=2
+2026-12-27T08:01:15Z INFO  reconciled tenant=team-beta namespace=team-beta deployments=2
+2026-12-27T08:05:44Z WARN  webhook-validator slow response duration=412ms
+2026-12-27T08:10:02Z INFO  healthcheck status=ok active_tenants=2

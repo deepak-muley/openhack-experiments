@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alpha-web
+  namespace: team-alpha
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alpha-web
+  template:
+    metadata:
+      labels:
+        app: alpha-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alpha-worker
+  namespace: team-alpha
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alpha-worker
+  template:
+    metadata:
+      labels:
+        app: alpha-worker
+    spec:
+      containers:
+        - name: worker
+          image: nginx:1.27-alpine
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beta-web
+  namespace: team-beta
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: beta-web
+  template:
+    metadata:
+      labels:
+        app: beta-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beta-worker
+  namespace: team-beta
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: beta-worker
+  template:
+    metadata:
+      labels:
+        app: beta-worker
+    spec:
+      containers:
+        - name: worker
+          image: nginx:1.27-alpine

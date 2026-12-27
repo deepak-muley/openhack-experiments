@@ -1,0 +1,8 @@
+# Focus OpenHack source scans on the application code rather than lab docs/scripts
+docs/
+scripts/
+reports/
+.openhack-local/
+README.md
+Makefile
+LICENSE

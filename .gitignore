@@ -1,0 +1,15 @@
+# Local OpenHack workspace & scan outputs
+.openhack-local/
+reports/
+out/
+
+# Go build outputs
+apps/kube-portal/kube-portal
+*.out
+*.test
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp

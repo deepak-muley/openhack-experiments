@@ -1,0 +1,4 @@
+2026-12-27T08:02:11Z INFO  ingress-nginx reloaded config routes=4
+2026-12-27T08:03:27Z INFO  GET /api/v1/tenants/team-alpha/deployments 200 4ms
+2026-12-27T08:04:19Z INFO  GET /healthz 200 1ms
+2026-12-27T08:09:50Z WARN  upstream latency elevated service=kube-portal.kube-portal.svc:8080

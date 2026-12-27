@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kube-portal
+  namespace: kube-portal
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kube-portal-reader
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "nodes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kube-portal-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kube-portal-reader
+subjects:
+  - kind: ServiceAccount
+    name: kube-portal
+    namespace: kube-portal
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-portal
+  namespace: kube-portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-portal
+  template:
+    metadata:
+      labels:
+        app: kube-portal
+    spec:
+      serviceAccountName: kube-portal
+      containers:
+        - name: portal
+          image: kube-portal:lab
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: LISTEN_ADDR
+              value: ":8080"
+            - name: LOG_DIR
+              value: /app/sample-logs
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-portal
+  namespace: kube-portal
+spec:
+  type: NodePort
+  selector:
+    app: kube-portal
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 30080
