@@ -3,6 +3,13 @@
 reports/
 out/
 
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
 # Go build outputs
 apps/kube-portal/kube-portal
 *.out

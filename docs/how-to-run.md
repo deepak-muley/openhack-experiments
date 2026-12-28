@@ -61,6 +61,8 @@ You can also set the same endpoint in the dashboard: **Settings → Provider →
 
 A source scan on CPU is slow. Leave `workers` at 1 and `steps` at 8 for the first run.
 
+The recorded run on this 16 GB Intel Mac is in [scan-output.md](scan-output.md). OpenHack 2.1.1 times out each model request after 300 seconds. Local Qwen3 reached recon and then failed that timeout, including `qwen3:4b`. Use a hosted tool-calling API if you need findings from this machine.
+
 ### Free public APIs
 
 If local inference is too slow, use a free OpenAI-compatible API. Source excerpts then leave this machine.
@@ -72,6 +74,39 @@ If local inference is too slow, use a free OpenAI-compatible API. Source excerpt
 | OpenRouter | `https://openrouter.ai/api/v1` | a `:free` model that lists tool use | 50 requests/day until the account has bought credits |
 
 In the dashboard, add a custom endpoint with that base URL, Chat Completions, and a bearer key. Then select the model ID.
+
+Keep the OpenRouter key in a gitignored `.env` file. Copy `.env.example` and set `OPENROUTER_API_KEY`. Then check the free router:
+
+```bash
+make test-openrouter
+```
+
+That runs `scripts/test-openrouter.sh`, which posts the same Chat Completions request as:
+
+```bash
+curl https://openrouter.ai/api/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -d '{
+  "model": "openrouter/free",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the meaning of life?"
+    }
+  ]
+}'
+```
+
+Point this lab's OpenHack workspace at OpenRouter, or switch back to local Ollama. Both endpoints stay saved:
+
+```bash
+make configure-openrouter
+make scan-source
+
+make configure-ollama
+make scan-source
+```
 
 Paid keys also work: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `openhack scan --openai`.
 
@@ -90,8 +125,6 @@ export OPENHACK_HOME="$PWD/.openhack-local"
 export PATH="$HOME/.local/bin:$PATH"
 
 openhack scan ./apps/kube-portal \
-  --provider custom:a1b2c3d4-e5f6-4789-a012-3456789abcde \
-  --model qwen3:8b \
   --workers 1 \
   --steps 8 \
   --json
@@ -103,6 +136,8 @@ Review findings:
 openhack findings ./apps/kube-portal
 openhack scans ./apps/kube-portal
 ```
+
+Recorded output from the local Ollama run and the OpenRouter run is in [scan-output.md](scan-output.md).
 
 Or open the dashboard:
 
@@ -206,7 +241,7 @@ That report covers RBAC, service accounts, and related cluster controls. It will
 | Symptom | What to check |
 | --- | --- |
 | `openhack: command not found` | `export PATH="$HOME/.local/bin:$PATH"` |
-| Provider not ready | `openhack providers`, then `make configure-ollama` or add an API key in Settings |
+| Provider not ready | `openhack providers`, then `make configure-openrouter` or `make configure-ollama` |
 | Ollama connection refused | `ollama serve` or `make ollama` |
 | Model does not support tools | Use `qwen3:8b` or another tool-calling model, not a DeepSeek-R1 distill |
 | Scan is extremely slow | 16 GB Intel CPU; keep workers at 1, or switch to a free public API |

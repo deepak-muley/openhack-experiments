@@ -3,7 +3,7 @@ export OPENHACK_HOME ?= $(ROOT)/.openhack-local
 export OPENHACK_TELEMETRY ?= 0
 export PATH := $(HOME)/.local/bin:$(PATH)
 
-.PHONY: help test build run-local install-openhack ollama configure-ollama kind-up kind-down scan-source dashboard
+.PHONY: help test build run-local install-openhack ollama configure-ollama configure-openrouter kind-up kind-down scan-source dashboard test-openrouter
 
 help:
 	@echo "Targets:"
@@ -12,11 +12,13 @@ help:
 	@echo "  run-local         Run kube-portal on :8080 without Kubernetes"
 	@echo "  install-openhack  Install the OpenHack CLI"
 	@echo "  ollama            Start Ollama if needed and pull the lab model"
-	@echo "  configure-ollama  Point a local OpenHack workspace at Ollama"
+	@echo "  configure-ollama  Switch the OpenHack workspace to local Ollama"
+	@echo "  configure-openrouter  Switch the OpenHack workspace to OpenRouter"
 	@echo "  kind-up           Create the kind cluster and deploy kube-portal"
 	@echo "  kind-down         Delete the kind cluster"
 	@echo "  scan-source       Run an OpenHack source scan of kube-portal"
 	@echo "  dashboard         Open the OpenHack dashboard on port 6969"
+	@echo "  test-openrouter   Send a chat request to OpenRouter free"
 
 test:
 	cd apps/kube-portal && go test ./...
@@ -36,6 +38,9 @@ ollama:
 configure-ollama:
 	./scripts/configure-openhack-ollama.sh
 
+configure-openrouter:
+	./scripts/configure-openhack-openrouter.sh
+
 kind-up:
 	./scripts/kind-up.sh
 
@@ -47,3 +52,6 @@ scan-source:
 
 dashboard:
 	OPENHACK_HOME=$(OPENHACK_HOME) openhack --no-open --port 6969
+
+test-openrouter:
+	./scripts/test-openrouter.sh

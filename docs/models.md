@@ -23,6 +23,8 @@ Do not start with `gemma4:26b`, `qwen3.6:27b`, or `qwen3:30b` on 16 GB. Those we
 
 Keep OpenHack `workers` at 1 for local CPU inference.
 
+On 27 December 2026 this Mac could chat with `qwen3:8b` and `qwen3:4b`, but it could not finish an OpenHack recon request inside the scanner's 300 second timeout. See [scan-output.md](scan-output.md). Qwen3 also needed Ollama 0.40.26; the older 0.5.12 desktop app refused the pull.
+
 ## Larger local machines
 
 If the machine has 32 GB or more, or a GPU with enough memory:
@@ -45,7 +47,7 @@ These are free within each provider's rate limits. They are not local. OpenHack 
 | --- | --- | --- |
 | Google Gemini | Custom endpoint, Gemini OpenAI-compatible URL, AI Studio key | Best free quality for tool calling if the quota is enough for a scan |
 | Groq | Custom endpoint or a Groq key in Settings | Fast, low daily request cap |
-| OpenRouter | Settings, OpenRouter key | Use a `:free` model that supports tools |
+| OpenRouter | `make configure-openrouter` after putting the key in `.env` | Default scan model `nvidia/nemotron-3.5-super-vl:free`. Switch back with `make configure-ollama` |
 | Cerebras | Settings | Evaluation tier; check whether a card is required |
 
 A full OpenHack scan makes many tool rounds. Free daily caps can stop a scan partway. Resume after the quota resets, or use local Ollama.
@@ -73,6 +75,13 @@ CLI workspace used by this lab:
 
 ```bash
 make ollama
+make configure-ollama
+```
+
+To use OpenRouter, then switch back:
+
+```bash
+make configure-openrouter
 make configure-ollama
 ```
 

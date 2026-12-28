@@ -39,6 +39,17 @@ make configure-ollama
 make scan-source
 ```
 
+To scan with OpenRouter instead, copy `.env.example` to `.env`, set `OPENROUTER_API_KEY`, then:
+
+```bash
+make configure-openrouter
+make scan-source
+```
+
+`make configure-ollama` switches the same workspace back to local Ollama. Both endpoints stay saved.
+
+The 27 December 2026 local Ollama run and the 28 December 2026 OpenRouter run are recorded in [docs/scan-output.md](docs/scan-output.md). Local Qwen3 reached OpenHack recon and then failed OpenHack's 300 second request timeout. The OpenRouter run produced candidate findings.
+
 Cluster path, after Docker is running:
 
 ```bash
@@ -56,8 +67,8 @@ Without Kubernetes, `make run-local` serves the same app on `http://127.0.0.1:80
 apps/kube-portal/     Example platform app and Dockerfile
 deploy/kind/          kind cluster with host port 30080
 deploy/k8s/           Namespaces, tenant workloads, portal RBAC and Service
-scripts/              Install, Ollama, kind, and source-scan helpers
-docs/                 How to run, models, comparison, lab notes
+scripts/              Install, Ollama, kind, source-scan, and OpenRouter helpers
+docs/                 How to run, models, comparison, lab notes, scan output
 ```
 
 ## Safety
