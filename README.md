@@ -48,7 +48,7 @@ make scan-source
 
 `make configure-ollama` switches the same workspace back to local Ollama. Both endpoints stay saved.
 
-The 27 December 2026 local Ollama run and the 28 December 2026 OpenRouter run are recorded in [docs/scan-output.md](docs/scan-output.md). Local Qwen3 reached OpenHack recon and then failed OpenHack's 300 second request timeout. The OpenRouter run produced candidate findings.
+The 27 December 2026 local Ollama run and the 28 December 2026 OpenRouter run are recorded in [docs/scan-output.md](docs/scan-output.md). Local Qwen3 reached OpenHack recon and then failed OpenHack's 300 second request timeout. The OpenRouter run published 25 findings and finished partial after one project-risk pass timed out.
 
 Cluster path, after Docker is running:
 

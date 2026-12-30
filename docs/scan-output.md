@@ -13,18 +13,33 @@ Earlier OpenRouter attempts on the same day:
 | `1798481526295-aaee6263` | `openrouter/free` | failed | Recon returned invalid structured output after 16 s |
 | `1798481572217-c36fb6fd` | `z-ai/glm-5.3:free` | failed | HTTP 429, upstream free pool rate-limited |
 
-The Nemotron scan `1798481875506-f3953412` was still running when this note was written. Recon and the three hunter passes had completed. Project risk, advocate, and skeptic review were still queued. `openhack show` listed 20 candidate findings, most marked `uncertain` until validation finishes.
+The Nemotron scan `1798481875506-f3953412` finished as **partial**.
 
-Read the live scan with:
+| Item | Value |
+| --- | --- |
+| Started | 2026-12-28T18:17:55.506Z |
+| Finished | 2026-12-28T20:50:57.396Z |
+| Elapsed | 9118 s, including two interrupt/resume cycles |
+| State | `partial` |
+| Phase | Review finished · some agents failed |
+| Usage | 14 requests, 107111 input tokens, 102459 output tokens |
+| Findings | 25 published |
+
+Read them with:
 
 ```bash
 export OPENHACK_HOME="$PWD/.openhack-local"
 openhack show 1798481875506-f3953412
+openhack findings ./apps/kube-portal
 ```
 
-While the scan is running, `openhack findings ./apps/kube-portal` can still return no published findings. The durable record is the gitignored scan file under `.openhack-local/projects/`.
+One finding was validated: stored XSS through notes rendered with `innerHTML` at `server.go:204`. OpenHack wrote a proof of concept for that finding and did not run it. The other 24 findings stayed `uncertain`. Several titles repeat the same kube-portal issues: path traversal in `/api/logs`, client-controlled tenant, stored XSS in notes, unauthenticated `/debug/config`, hardcoded operator token, open redirect on `/login?next`, plaintext HTTP, and unpinned Dockerfile base images.
 
-Candidate themes from that in-progress scan: path traversal in `/api/logs`, client-controlled tenant, stored XSS in notes, unauthenticated `/debug/config`, hardcoded operator token, open redirect on `/login?next`, plaintext HTTP, and unpinned Dockerfile base images.
+Project risk 3 failed after three OpenRouter timeouts. Resume can retry that unfinished task:
+
+```bash
+openhack resume 1798481875506-f3953412 --steps 8
+```
 
 ## 27 December 2026: local Ollama
 
